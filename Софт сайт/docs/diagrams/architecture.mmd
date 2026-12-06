@@ -1,0 +1,28 @@
+flowchart TB
+  subgraph Client["Browser Runtime (Static HTML5 / CSS3 / Vanilla ES6)"]
+    HTML["index.html\nSemantic Landmarks & ARIA"]
+    CSS["css/styles.css\nDesign Tokens + 3 Themes\n(Dark / Light / Winter)"]
+    CONTENT["js/content.js\nCentralized Trilingual Store\n(SITE_CONFIG + SITE_CONTENT: kk, ru, en)"]
+    APP["js/app.js\nUI Controller\n• i18n Engine\n• 3-Way Theme & Snowfall\n• Course Filter & Contact Validator\n• Custom Reticle Cursor & Widgets"]
+    SCENE["js/scene.js\n3D Shanyrak WebGL Module\n(Theme-Reactive + CSS Fallback)"]
+    ASSETS["assets/portrait-art.jpg\nStylized Mountain Art Portrait"]
+    LS[("localStorage\nlang + theme only")]
+  end
+
+  subgraph External["External Static CDNs & Hosting"]
+    CF["Cloudflare Pages\nStatic HTTPS Edge Hosting"]
+    THREE["jsDelivr CDN\nThree.js r160 (MIT)"]
+    FONTS["Google Fonts CDN\nTektur · Inter · JetBrains Mono\n(SIL OFL 1.1, Full Kazakh Cyrillic)"]
+  end
+
+  CF -->|Serves static files over HTTPS| HTML
+  HTML --> CSS
+  HTML --> CONTENT
+  HTML --> APP
+  HTML --> SCENE
+  HTML --> ASSETS
+  CSS --> FONTS
+  SCENE -.->|Dynamic ES import with CSS fallback| THREE
+  APP -->|Reads localized copy & links| CONTENT
+  APP <-->|Persists language & theme| LS
+  APP -->|Dispatches themechange event| SCENE

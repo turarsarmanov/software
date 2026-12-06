@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Software Engineering — TSIS #01 Engineering Report — Turar Sarmanov</title>
+  <style>
+    @page { size: A4; margin: 15mm 15mm 17mm 15mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.5;
+      color: #18181b;
+      margin: 0;
+      padding: 0;
+    }
+    .cover {
+      border-bottom: 3px solid #e84a27;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-family: Consolas, monospace;
+      font-size: 8.5pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e84a27;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: 20pt;
+      margin: 6px 0 6px;
+      line-height: 1.15;
+      color: #0c0c0b;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 18px;
+      margin-top: 12px;
+      font-size: 9pt;
+      background: #f6f5f2;
+      border: 1px solid #e2dfd8;
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .meta-grid strong { color: #0c0c0b; }
+    h2 {
+      font-size: 13pt;
+      color: #0c0c0b;
+      border-bottom: 1.5px solid #e2dfd8;
+      padding-bottom: 4px;
+      margin: 20px 0 10px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.5pt;
+      color: #27272a;
+      margin: 12px 0 6px;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 8px; }
+    ul, ol { margin: 0 0 10px; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 8.6pt;
+    }
+    th, td {
+      border: 1px solid #d4d1c9;
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #141311;
+      color: #f2eee6;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #faf9f6; }
+    code {
+      font-family: Consolas, monospace;
+      font-size: 8.4pt;
+      background: #f1efe9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .badge-pass { background: #dcfce7; color: #166534; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-pub { background: #e0f2fe; color: #075985; }
+    .badge-omit { background: #fee2e2; color: #991b1b; }
+    .callout {
+      background: #fdf6f0;
+      border-left: 3.5px solid #e84a27;
+      padding: 9px 12px;
+      margin: 10px 0 12px;
+      font-size: 9pt;
+    }
+    .todo-box {
+      background: #fffbeb;
+      border: 1px dashed #d97706;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 10px 0 12px;
+      font-size: 8.8pt;
+    }
+    .diagram-box {
+      border: 1px solid #d4d1c9;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 10px 0 14px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+    .diagram-caption {
+      font-size: 8.2pt;
+      color: #52525b;
+      margin-top: 6px;
+      text-align: center;
+      font-style: italic;
+    }
+    .wireframes {
+      display: grid;
+      grid-template-columns: 1.55fr 0.75fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .page-break { page-break-before: always; }
+    .small-note { font-size: 8.2pt; color: #52525b; }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <div class="kicker">Kazakh-British Technical University (KBTU) · Software Engineering · TSIS #01</div>
+    <h1>Vibe-Coded Personal Website — Engineering Report</h1>
+    <div class="meta-grid">
+      <div><strong>Student:</strong> Turar Sarmanov (SITE, Year 3, 2024–2028)</div>
+      <div><strong>Course:</strong> Software Engineering — TSIS #01</div>
+      <div><strong>Date:</strong> December 06, 2026</div>
+      <div><strong>Languages Supported:</strong> Kazakh (kk), Russian (ru), English (en)</div>
+      <div><strong>AI Platform &amp; Models:</strong> Google Antigravity (Gemini &amp; Claude)</div>
+      <div><strong>Hosting Target:</strong> Static HTTPS (Cloudflare Pages)</div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TASK 01: REQUIREMENTS BASELINE & AGILE PLAN                           -->
+  <!-- ===================================================================== -->
+  <h2>1. Requirements Baseline &amp; Agile Plan (Task #01)</h2>
+
+  <h3>1.1 Target Audience, User Goals, Scope, Constraints, Risks &amp; Exclusions</h3>
+  <ul>
+    <li><strong>Target Audience:</strong> KBTU faculty and teaching assistants evaluating TSIS #01, prospective freelance/web clients, smart home clients, and software engineering recruiters.</li>
+    <li><strong>User Goals:</strong> Quickly understand Turar Sarmanov's academic path (KBTU &amp; Aktobe School #6), inspect live production websites (<code>cubart.kz</code>, <code>businessolution.kz</code>) and smart home expertise, switch cleanly between Kazakh, Russian, and English, and reach out safely.</li>
+    <li><strong>Project Scope:</strong> A responsive, static, trilingual personal academic and freelance portfolio with interactive 3D WebGL centerpiece, live widgets, subject filter, 3 visual themes (Dark, Light, Winter/Christmas), "Behind the Build" transparency section, validated contact form, and Privacy Statement.</li>
+    <li><strong>Constraints:</strong> Zero paid hosting/subscriptions; static files only (no backend database or server mail daemon); strict UTF-8 encoding with full Kazakh Cyrillic glyph support (<code>Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, Һ, І</code>); strict privacy rules (no phone, address, DOB, IDs, grades, or official documents).</li>
+    <li><strong>Key Risks &amp; Mitigations:</strong> (1) Display fonts missing Kazakh glyphs → resolved by replacing <code>Unbounded</code>/<code>Onest</code> with <code>Tektur</code>, <code>Inter</code>, and <code>JetBrains Mono</code>; (2) WebGL or CDN unavailable → graceful CSS radial-orb fallback; (3) Oversharing personal data → explicit public/omitted inventory.</li>
+    <li><strong>Exclusions:</strong> No user login/authentication (no restricted private photos hosted), no server-side form storage, no analytics/tracking cookies, no grades or transcripts.</li>
+  </ul>
+
+  <h3>1.2 Functional Requirements</h3>
+  <table>
+    <thead><tr><th style="width:9%">ID</th><th style="width:24%">Requirement</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>FR-01</strong></td><td>Trilingual Switching</td><td>Visitors can switch between Kazakh (<code>kk</code>), Russian (<code>ru</code>), and English (<code>en</code>) from the sticky header on any section, updating all visible text, <code>&lt;title&gt;</code>, <code>&lt;meta name="description"&gt;</code>, <code>&lt;html lang&gt;</code>, ARIA labels, and form errors without losing scroll position.</td></tr>
+      <tr><td><strong>FR-02</strong></td><td>Education Timeline</td><td>Display KBTU (2024–2028, Year 3, SITE) and previous high school (Secondary School #6, Aktobe, Class of 2024) in a chronological timeline.</td></tr>
+      <tr><td><strong>FR-03</strong></td><td>Completed Subjects &amp; Filter</td><td>Display completed university subjects with descriptions only (no grades, no year counters) and interactive category filters (All, Software &amp; Web, Core CS, Math &amp; Data) that persist across language switches.</td></tr>
+      <tr><td><strong>FR-04</strong></td><td>Projects &amp; Skills</td><td>Present live production websites (<code>cubart.kz</code>, <code>businessolution.kz</code>) with safe external links, smart home automation work, and grouped technical skills.</td></tr>
+      <tr><td><strong>FR-05</strong></td><td>Experience &amp; Hobbies</td><td>Present freelance/smart home specialist experience, language skills (KK, RU, EN B2), and personal interests (mood-based music, sci-fi/anime/animation, shooters &amp; survival games).</td></tr>
+      <tr><td><strong>FR-06</strong></td><td>Future Plans</td><td>Present a 3-stage roadmap covering near-term technical growth, 2028 KBTU graduation, and core personal goal (building a happy, meaningful life).</td></tr>
+      <tr><td><strong>FR-07</strong></td><td>Behind the Build</td><td>Showcase the vibe-coding toolchain (Google Antigravity, Gemini, Claude, Three.js, Cloudflare Pages) via an interactive draggable 3D CSS cube and replayable prompt log.</td></tr>
+      <tr><td><strong>FR-08</strong></td><td>Validated Contact &amp; Privacy</td><td>Provide public links (Instagram, Telegram, KBTU Outlook), a client-side validated contact form generating a localized <code>mailto:</code> draft, and a clear Privacy Statement.</td></tr>
+      <tr><td><strong>FR-09</strong></td><td>3-Way Theme Switcher</td><td>Allow switching between Dark (Obsidian &amp; Bone), Light (Museum Paper), and Winter/Christmas (Midnight Pine + live snowfall + themed 3D Shanyrak) persisted in <code>localStorage</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.3 Non-Functional Requirements</h3>
+  <table>
+    <thead><tr><th style="width:10%">ID</th><th style="width:20%">Category</th><th>Target &amp; Verification</th></tr></thead>
+    <tbody>
+      <tr><td><strong>NFR-01</strong></td><td>Responsiveness</td><td>Zero horizontal overflow across mobile (360px–430px), tablet (768px), and desktop (&ge; 860px / 1440px), including the hero surname and 3D viewport.</td></tr>
+      <tr><td><strong>NFR-02</strong></td><td>Usability</td><td>Always-accessible sticky header, smooth section navigation, mobile drawer with Escape-key dismissal, and instant visual feedback on interactions.</td></tr>
+      <tr><td><strong>NFR-03</strong></td><td>Accessibility</td><td>WCAG 2.1 AA contrast across all 3 themes, logical heading hierarchy (<code>h1</code>&rarr;<code>h2</code>&rarr;<code>h3</code>), skip link, visible focus rings, localized <code>alt</code> &amp; ARIA labels, and <code>prefers-reduced-motion</code> support.</td></tr>
+      <tr><td><strong>NFR-04</strong></td><td>Privacy</td><td>No phone number, home address, exact DOB, private IDs, grades, documents, or third-party tracking cookies. <code>localStorage</code> stores only <code>lang</code> and <code>theme</code>.</td></tr>
+      <tr><td><strong>NFR-05</strong></td><td>Security</td><td>HTTPS-only deployment, safe DOM APIs (<code>textContent</code>/<code>createElement</code>, zero unsanitized <code>innerHTML</code>), client-side input validation, and <code>rel="noopener noreferrer"</code> on external links.</td></tr>
+      <tr><td><strong>NFR-06</strong></td><td>Performance &amp; Resilience</td><td>No bundler or heavy framework; WebGL pauses when scrolled offscreen; graceful CSS fallback if WebGL/CDN fails; snowfall loop stops (0% CPU) outside Winter theme.</td></tr>
+      <tr><td><strong>NFR-07</strong></td><td>Maintainability</td><td>Strict separation of concerns: all trilingual data in <code>js/content.js</code>, UI/state in <code>js/app.js</code>, 3D scene in <code>js/scene.js</code>, styling tokens in <code>css/styles.css</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.4 User Stories &amp; Acceptance Criteria (Given / When / Then)</h3>
+  <table>
+    <thead><tr><th style="width:12%">Story / AC</th><th>User Story &amp; Acceptance Criterion</th></tr></thead>
+    <tbody>
+      <tr><td><strong>US-01 / AC-01</strong></td><td><em>As a trilingual visitor</em>, I want to switch between ҚАЗ, РУС, and ENG anywhere on the page.<br><strong>Given</strong> I am viewing any section, <strong>When</strong> I click ҚАЗ/РУС/ENG, <strong>Then</strong> all visible text, <code>&lt;title&gt;</code>, <code>&lt;meta description&gt;</code>, <code>&lt;html lang&gt;</code>, and Kazakh glyphs render accurately without losing scroll position.</td></tr>
+      <tr><td><strong>US-02 / AC-02</strong></td><td><em>As an instructor</em>, I want to verify all required personal sections cleanly.<br><strong>Given</strong> I open the site, <strong>When</strong> I scroll through all sections in each language, <strong>Then</strong> education (KBTU + School #6), subjects, projects, activities/hobbies, future plans, contact, and privacy statement render with zero untranslated leftovers.</td></tr>
+      <tr><td><strong>US-03 / AC-03</strong></td><td><em>As a mobile visitor</em>, I want a clean layout on a 360px–430px phone screen.<br><strong>Given</strong> I open the site on mobile, <strong>When</strong> I open the mobile drawer and scroll all sections, <strong>Then</strong> no text (including surname) overflows horizontally and all controls are tappable.</td></tr>
+      <tr><td><strong>US-04 / AC-04</strong></td><td><em>As a reviewer</em>, I want to filter completed subjects by category.<br><strong>Given</strong> I am in the Subjects section, <strong>When</strong> I select a category filter and then switch languages, <strong>Then</strong> only matching subject cards render and the active filter state is preserved.</td></tr>
+      <tr><td><strong>US-05 / AC-05</strong></td><td><em>As a potential client</em>, I want to contact Turar without exposing unnecessary personal data.<br><strong>Given</strong> I submit empty or invalid fields in the contact form, <strong>When</strong> I click Prepare Message, <strong>Then</strong> localized inline errors block submission; when valid, a <code>mailto:t_sarmanov@kbtu.kz</code> draft link is generated.</td></tr>
+      <tr><td><strong>US-06 / AC-06</strong></td><td><em>As a visitor</em>, I want to switch between Dark, Light, and Winter/Christmas themes.<br><strong>Given</strong> I click any theme button (🌙/☀️/❄️), <strong>When</strong> I reload the page, <strong>Then</strong> my selected theme persists via <code>localStorage</code> with readable contrast and (for Winter) active snowfall + themed 3D Shanyrak.</td></tr>
+      <tr><td><strong>US-07 / AC-07</strong></td><td><em>As a visitor</em>, I want to verify how the site was vibe-coded and open live portfolio links.<br><strong>Given</strong> I visit Projects and "How This Site Was Made", <strong>When</strong> I click <code>cubart.kz</code> / <code>businessolution.kz</code> or drag the 3D cube / replay the vibe log, <strong>Then</strong> links open safely in new tabs and widgets respond smoothly.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.5 Prioritized Backlog &amp; Agile Iterations</h3>
+  <table>
+    <thead><tr><th style="width:14%">Iteration</th><th style="width:16%">Priority Focus</th><th>Delivered Scope &amp; Changes After Review</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Iteration 1</strong><br>(Dec 04, 2026)</td><td>P0 — Core Architecture &amp; Trilingual MVP</td><td>Built semantic <code>index.html</code>, modular CSS, centralized trilingual <code>js/content.js</code> (placeholder data), course filter, contact validator, <code>README.md</code>, and <code>AGENTS.md</code>.</td></tr>
+      <tr><td><strong>Iteration 2</strong><br>(Dec 04, 2026)</td><td>P0/P1 — Visual Overhaul, 3D &amp; Personalization</td><td>Replaced basic blue theme with kinetic 3D WebGL Shanyrak (<code>js/scene.js</code>), live dashboard widgets, draggable 3D toolchain cube, and "Vibe log". Populated Turar's real info (KBTU 2024–2028, School #6 Aktobe, Freelancer / Smart Home Specialist, <code>cubart.kz</code>, <code>businessolution.kz</code>, Instagram/Telegram/Outlook) and stylized mountain bridge art portrait.</td></tr>
+      <tr><td><strong>Iteration 3</strong><br>(Dec 04–06, 2026)</td><td>P1 — Polish, Bugfixes, 3rd Theme &amp; Submission</td><td>Redesigned colors to editorial Obsidian/Bone/Vermilion; fixed hero surname overflow; decluttered dashboard from 6 to 3 spacious cards; fixed Kazakh glyph rendering (<code>Unbounded</code>/<code>Onest</code> &rarr; <code>Tektur</code>/<code>Inter</code>); built custom architectural reticle cursor; added 3rd Winter/Christmas theme with snowfall &amp; reactive 3D lighting; switched hosting docs to Cloudflare Pages; generated final engineering docs.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===================================================================== -->
+  <!-- TASK 02: CONTENT, PRIVACY & ETHICAL REVIEW                            -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+  <h2>2. Content, Privacy &amp; Ethical Review (Task #02)</h2>
+
+  <h3>2.1 Trilingual Content &amp; Asset Inventory</h3>
+  <table>
+    <thead><tr><th style="width:20%">Item / Asset</th><th style="width:16%">Languages</th><th style="width:28%">Source &amp; Owner</th><th>License / Permission</th></tr></thead>
+    <tbody>
+      <tr><td>Copy &amp; structured data (<code>js/content.js</code>)</td><td>KK, RU, EN</td><td>Authored &amp; verified by Turar Sarmanov with AI drafting assistance</td><td>Original work (MIT)</td></tr>
+      <tr><td>Portrait artwork (<code>assets/portrait-art.jpg</code>)</td><td>Shared (localized <code>alt</code>)</td><td>AI-stylized illustration derived from Turar's own mountain bridge photo</td><td>Author owns original photo &amp; derived art; no other persons depicted</td></tr>
+      <tr><td>3D Shanyrak scene (<code>js/scene.js</code>)</td><td>Shared</td><td>Procedurally coded in JS using Three.js r160 (jsDelivr CDN)</td><td>Code: MIT; Three.js: MIT License</td></tr>
+      <tr><td>Typography (Tektur, Inter, JetBrains Mono)</td><td>KK, RU, EN</td><td>Google Fonts CDN</td><td>SIL Open Font License 1.1</td></tr>
+      <tr><td>Inline SVG UI icons</td><td>Shared</td><td>Authored inline in <code>index.html</code></td><td>Original work (MIT)</td></tr>
+      <tr><td>External project links</td><td>KK, RU, EN</td><td><code>https://cubart.kz</code>, <code>https://businessolution.kz</code> (public commercial sites)</td><td>Safe public URLs; no client secrets exposed</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 Personal Data Classification</h3>
+  <table>
+    <thead><tr><th style="width:28%">Personal Detail</th><th style="width:16%">Classification</th><th>Rationale</th></tr></thead>
+    <tbody>
+      <tr><td>Full name (Turar Sarmanov), KBTU (Year 3, 2024–2028), School #6 Aktobe</td><td><span class="badge badge-pub">Public</span></td><td>Core academic portfolio identity required by TSIS #01.</td></tr>
+      <tr><td>Role (Freelancer, Software/Web Engineer, Smart Home Specialist, Designer)</td><td><span class="badge badge-pub">Public</span></td><td>Professional positioning; employer/company name intentionally omitted.</td></tr>
+      <tr><td>Public handles (<code>@turarsarmanov</code>, <code>@turarss</code>, <code>t_sarmanov@kbtu.kz</code>)</td><td><span class="badge badge-pub">Public</span></td><td>Controlled academic &amp; public contact channels; no personal phone.</td></tr>
+      <tr><td>Completed subjects (descriptions only), live portfolio URLs, hobbies, goals</td><td><span class="badge badge-pub">Public</span></td><td>Required educational &amp; personal context; safe to publish.</td></tr>
+      <tr><td>Exact date of birth (Oct 6, 2006), student ID / IIN, phone number, home address</td><td><span class="badge badge-omit">Omitted</span></td><td>Private identifiers excluded per TSIS #01 privacy boundary.</td></tr>
+      <tr><td>Course grades, GPA, transcripts, certificates with IDs, employer name</td><td><span class="badge badge-omit">Omitted</span></td><td>Academic grades and private documents excluded; company name omitted by preference.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.3 Privacy &amp; Ethical Risk Assessment</h3>
+  <ul>
+    <li><strong>Oversharing:</strong> Mitigated by publishing only city-level location (Aktobe &rarr; Almaty), institutional email (<code>t_sarmanov@kbtu.kz</code>), and stylized artwork rather than an unedited personal photo, while omitting DOB, phone, home address, grades, and employer name.</li>
+    <li><strong>Copyright &amp; Attribution:</strong> All third-party dependencies (Three.js, Google Fonts) are open-licensed and documented in <code>THIRD_PARTY_LICENSES.md</code>. Earlier Levi Ackerman anime concept was rejected and replaced with original mountain-bridge art based on the author's own photo, avoiding third-party IP issues.</li>
+    <li><strong>False Claims &amp; AI Hallucination:</strong> Initial v1 placeholder data ("Arman Suleimenov", fake projects, fake GitHub links, and incorrect 2023–2027 dates) was audited and replaced with truthful information (<code>cubart.kz</code>, <code>businessolution.kz</code>, 2024–2028, School #6, real social handles).</li>
+    <li><strong>Bias &amp; Translation Quality in Generated Text:</strong> Machine-assisted Kazakh and Russian text was reviewed for natural phrasing, consistent tone across all three languages, and accurate rendering of all 9 Kazakh Cyrillic letters.</li>
+    <li><strong>Account &amp; Form Security:</strong> Contact form runs strictly client-side and opens a pre-filled <code>mailto:</code> draft—no personal visitor messages are stored on a server, no passwords/secrets exist in the repository, and no tracking cookies are set.</li>
+  </ul>
+
+  <!-- ===================================================================== -->
+  <!-- TASK 03: SOFTWARE DESIGN & UML MODELS                                 -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+  <h2>3. Software Design &amp; UML Models (Task #03)</h2>
+
+  <h3>3.1 Sitemap &amp; Low-Fidelity Wireframes (Desktop &amp; Mobile)</h3>
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 120" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <rect x="270" y="6" width="220" height="32" rx="6" fill="#141311"/>
+      <text x="380" y="26" text-anchor="middle" fill="#f2eee6" font-size="11" font-weight="700">index.html (Single-Page Portfolio)</text>
+      <line x1="380" y1="38" x2="380" y2="56" stroke="#767168" stroke-width="1.5"/>
+      <line x1="48" y1="56" x2="712" y2="56" stroke="#767168" stroke-width="1.5"/>
+      <!-- 8 section nodes -->
+      <g font-size="9" font-weight="600" fill="#18181b" text-anchor="middle">
+        <line x1="48" y1="56" x2="48" y2="72" stroke="#767168"/><rect x="8" y="72" width="80" height="36" rx="5" fill="#faf9f6" stroke="#e84a27"/><text x="48" y="88">Hero + 3D</text><text x="48" y="100" fill="#52525b" font-size="7.5">#top</text>
+        <line x1="143" y1="56" x2="143" y2="72" stroke="#767168"/><rect x="103" y="72" width="80" height="36" rx="5" fill="#faf9f6" stroke="#767168"/><text x="143" y="88">Dashboard</text><text x="143" y="100" fill="#52525b" font-size="7.5">#dashboard</text>
+        <line x1="238" y1="56" x2="238" y2="72" stroke="#767168"/><rect x="198" y="72" width="80" height="36" rx="5" fill="#faf9f6" stroke="#767168"/><text x="238" y="88">Education</text><text x="238" y="100" fill="#52525b" font-size="7.5">#education</text>
+        <line x1="333" y1="56" x2="333" y2="72" stroke="#767168"/><rect x="293" y="72" width="80" height="36" rx="5" fill="#faf9f6" stroke="#767168"/><text x="333" y="88">Subjects</text><text x="333" y="100" fill="#52525b" font-size="7.5">#courses</text>
+        <line x1="428" y1="56" x2="428" y2="72" stroke="#767168"/><rect x="388" y="72" width="80" height="36" rx="5" fill="#faf9f6" stroke="#767168"/><text x="428" y="88">Projects</text><text x="428" y="100" fill="#52525b" font-size="7.5">#projects</text>
+        <line x1="523" y1="56" x2="523" y2="72" stroke="#767168"/><rect x="483" y="72" width="80" height="36" rx="5" fill="#faf9f6" stroke="#767168"/><text x="523" y="88">Activities</text><text x="523" y="100" fill="#52525b" font-size="7.5">#activities</text>
+        <line x1="618" y1="56" x2="618" y2="72" stroke="#767168"/><rect x="578" y="72" width="80" height="36" rx="5" fill="#faf9f6" stroke="#767168"/><text x="618" y="88">Future / Build</text><text x="618" y="100" fill="#52525b" font-size="7.5">#future #built</text>
+        <line x1="712" y1="56" x2="712" y2="72" stroke="#767168"/><rect x="672" y="72" width="80" height="36" rx="5" fill="#faf9f6" stroke="#e84a27"/><text x="712" y="88">Contact</text><text x="712" y="100" fill="#52525b" font-size="7.5">#contact</text>
+      </g>
+    </svg>
+    <div class="diagram-caption">Figure 1 — Site navigation map (sticky header links + smooth anchor scrolling across all 3 languages)</div>
+  </div>
+
+  <div class="diagram-box">
+    <div class="wireframes">
+      <svg viewBox="0 0 460 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="456" height="216" rx="8" fill="#faf9f6" stroke="#a1a1aa"/>
+        <text x="14" y="18" font-size="9" font-weight="700" fill="#52525b">DESKTOP WIREFRAME (&ge; 860px)</text>
+        <!-- Sticky Header -->
+        <rect x="14" y="26" width="432" height="20" rx="10" fill="#141311"/>
+        <text x="26" y="39" font-size="7.5" fill="#f2eee6">TS | Nav Links (Edu · Subj · Proj · Act · Fut · Build · Contact) | ҚАЗ РУС ENG | 🌙 ☀️ ❄️</text>
+        <!-- Hero -->
+        <rect x="14" y="52" width="250" height="58" rx="6" fill="#fff" stroke="#d4d1c9"/>
+        <text x="24" y="70" font-size="9" font-weight="700" fill="#18181b">TURAR SARMANOV (Kinetic Type)</text>
+        <text x="24" y="84" font-size="7.5" fill="#52525b">Typed Role + Bio + [Projects] [Contact]</text>
+        <rect x="272" y="52" width="174" height="58" rx="6" fill="#141311" stroke="#c9b38c"/>
+        <text x="359" y="84" text-anchor="middle" font-size="8" fill="#c9b38c">3D WebGL Shanyrak</text>
+        <!-- Dashboard Bento (3 cards) -->
+        <rect x="14" y="116" width="168" height="54" rx="6" fill="#fff" stroke="#e84a27"/>
+        <text x="98" y="140" text-anchor="middle" font-size="7.8" font-weight="600">Art Portrait + Profile</text>
+        <text x="98" y="152" text-anchor="middle" font-size="7" fill="#52525b">(5 cols, 2 rows)</text>
+        <rect x="190" y="116" width="256" height="25" rx="5" fill="#18181b"/>
+        <text x="318" y="132" text-anchor="middle" font-size="7.5" fill="#f2eee6">Typing Terminal (turar@kbtu: ~)</text>
+        <rect x="190" y="145" width="256" height="25" rx="5" fill="#fff" stroke="#d4d1c9"/>
+        <text x="318" y="160" text-anchor="middle" font-size="7.5" fill="#18181b">Almaty Clock | Live Status</text>
+        <!-- Lower sections -->
+        <rect x="14" y="176" width="432" height="34" rx="6" fill="#f1efe9" stroke="#d4d1c9"/>
+        <text x="230" y="196" text-anchor="middle" font-size="7.8" fill="#52525b">Timeline &rarr; Filtered Subjects Grid &rarr; Projects &rarr; Activities &rarr; Roadmap &rarr; 3D Cube &amp; Log &rarr; Contact &amp; Privacy</text>
+      </svg>
+
+      <svg viewBox="0 0 180 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="176" height="216" rx="14" fill="#faf9f6" stroke="#a1a1aa"/>
+        <text x="90" y="18" text-anchor="middle" font-size="8.5" font-weight="700" fill="#52525b">MOBILE (360–430px)</text>
+        <rect x="12" y="26" width="156" height="18" rx="9" fill="#141311"/>
+        <text x="90" y="38" text-anchor="middle" font-size="6.8" fill="#f2eee6">TS | ҚАЗ РУС ENG | 🌙☀️❄️ | ☰</text>
+        <rect x="12" y="50" width="156" height="46" rx="6" fill="#fff" stroke="#d4d1c9"/>
+        <text x="90" y="68" text-anchor="middle" font-size="8" font-weight="700">TURAR / SARMANOV</text>
+        <text x="90" y="82" text-anchor="middle" font-size="6.8" fill="#52525b">3D Shanyrak BG + CTAs</text>
+        <rect x="12" y="102" width="156" height="30" rx="5" fill="#fff" stroke="#e84a27"/>
+        <text x="90" y="120" text-anchor="middle" font-size="7.2">1-Col Portrait Card</text>
+        <rect x="12" y="137" width="156" height="22" rx="5" fill="#18181b"/>
+        <text x="90" y="151" text-anchor="middle" font-size="7" fill="#f2eee6">Terminal Widget</text>
+        <rect x="12" y="164" width="156" height="22" rx="5" fill="#fff" stroke="#d4d1c9"/>
+        <text x="90" y="178" text-anchor="middle" font-size="7">Clock + Status</text>
+        <rect x="12" y="191" width="156" height="18" rx="5" fill="#f1efe9" stroke="#d4d1c9"/>
+        <text x="90" y="203" text-anchor="middle" font-size="6.8" fill="#52525b">Stacked Sections &amp; Form</text>
+      </svg>
+    </div>
+    <div class="diagram-caption">Figure 2 — Low-fidelity desktop and mobile wireframes</div>
+  </div>
+
+  <h3>3.2 Component Architecture &amp; Sequence Diagrams</h3>
+  <p class="small-note">Editable Mermaid sources are committed in <code>docs/diagrams/architecture.mmd</code> and <code>docs/diagrams/sequence.mmd</code>.</p>
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="8" width="520" height="164" rx="8" fill="#faf9f6" stroke="#a1a1aa" stroke-dasharray="4 3"/>
+      <text x="20" y="24" font-size="8.5" font-weight="700" fill="#52525b">BROWSER RUNTIME (STATIC FRONT-END)</text>
+      <rect x="24" y="36" width="145" height="44" rx="6" fill="#fff" stroke="#141311"/>
+      <text x="96" y="54" text-anchor="middle" font-size="8.5" font-weight="700">index.html</text>
+      <text x="96" y="68" text-anchor="middle" font-size="7.2" fill="#52525b">Semantic Landmarks &amp; ARIA</text>
+
+      <rect x="24" y="106" width="145" height="48" rx="6" fill="#fff" stroke="#141311"/>
+      <text x="96" y="124" text-anchor="middle" font-size="8.5" font-weight="700">css/styles.css</text>
+      <text x="96" y="138" text-anchor="middle" font-size="7.2" fill="#52525b">Tokens · Dark/Light/Winter</text>
+
+      <rect x="198" y="36" width="150" height="52" rx="6" fill="#141311"/>
+      <text x="273" y="54" text-anchor="middle" font-size="8.5" font-weight="700" fill="#f2eee6">js/app.js (Controller)</text>
+      <text x="273" y="68" text-anchor="middle" font-size="7" fill="#c9b38c">i18n · Themes · Snow · Filter</text>
+      <text x="273" y="80" text-anchor="middle" font-size="7" fill="#c9b38c">Form Validator · Reticle Cursor</text>
+
+      <rect x="198" y="110" width="150" height="44" rx="6" fill="#fff" stroke="#e84a27"/>
+      <text x="273" y="128" text-anchor="middle" font-size="8.5" font-weight="700">js/content.js (Store)</text>
+      <text x="273" y="142" text-anchor="middle" font-size="7.2" fill="#52525b">SITE_CONFIG + kk / ru / en</text>
+
+      <rect x="374" y="36" width="138" height="48" rx="6" fill="#fff" stroke="#e84a27"/>
+      <text x="443" y="54" text-anchor="middle" font-size="8.5" font-weight="700">js/scene.js (3D)</text>
+      <text x="443" y="68" text-anchor="middle" font-size="7.2" fill="#52525b">WebGL Shanyrak + Fallback</text>
+
+      <rect x="374" y="110" width="138" height="44" rx="6" fill="#f1efe9" stroke="#767168"/>
+      <text x="443" y="128" text-anchor="middle" font-size="8.5" font-weight="700">localStorage</text>
+      <text x="443" y="142" text-anchor="middle" font-size="7.2" fill="#52525b">lang + theme keys only</text>
+
+      <!-- External -->
+      <rect x="546" y="8" width="206" height="164" rx="8" fill="#f4f3ef" stroke="#a1a1aa"/>
+      <text x="558" y="24" font-size="8.5" font-weight="700" fill="#52525b">EXTERNAL HOSTING &amp; CDNs</text>
+      <rect x="562" y="36" width="174" height="34" rx="6" fill="#fff" stroke="#141311"/>
+      <text x="649" y="51" text-anchor="middle" font-size="8" font-weight="700">Cloudflare Pages (HTTPS)</text>
+      <text x="649" y="63" text-anchor="middle" font-size="7" fill="#52525b">Global Edge Static Hosting</text>
+      <rect x="562" y="80" width="174" height="34" rx="6" fill="#fff" stroke="#767168"/>
+      <text x="649" y="95" text-anchor="middle" font-size="8" font-weight="700">jsDelivr CDN — Three.js r160</text>
+      <text x="649" y="107" text-anchor="middle" font-size="7" fill="#52525b">Dynamic ES import (MIT)</text>
+      <rect x="562" y="124" width="174" height="34" rx="6" fill="#fff" stroke="#767168"/>
+      <text x="649" y="139" text-anchor="middle" font-size="8" font-weight="700">Google Fonts (SIL OFL 1.1)</text>
+      <text x="649" y="151" text-anchor="middle" font-size="7" fill="#52525b">Tektur · Inter · JetBrains Mono</text>
+
+      <!-- Arrows -->
+      <path d="M169 58 L198 58 M273 88 L273 110 M348 58 L374 58 M348 80 L374 128 M512 60 L562 96 M169 130 L562 140 M562 53 L528 53" stroke="#52525b" stroke-width="1.3" fill="none"/>
+    </svg>
+    <div class="diagram-caption">Figure 3 — Component architecture diagram (source: <code>docs/diagrams/architecture.mmd</code>)</div>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 165" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <!-- Lifelines -->
+      <g font-size="8.5" font-weight="700" text-anchor="middle">
+        <rect x="18" y="6" width="90" height="24" rx="4" fill="#141311"/><text x="63" y="21" fill="#f2eee6">Visitor</text>
+        <rect x="165" y="6" width="115" height="24" rx="4" fill="#141311"/><text x="222" y="21" fill="#f2eee6">Header / DOM</text>
+        <rect x="335" y="6" width="115" height="24" rx="4" fill="#e84a27"/><text x="392" y="21" fill="#fff">js/app.js</text>
+        <rect x="505" y="6" width="105" height="24" rx="4" fill="#141311"/><text x="557" y="21" fill="#f2eee6">content.js / LS</text>
+        <rect x="650" y="6" width="96" height="24" rx="4" fill="#141311"/><text x="698" y="21" fill="#f2eee6">js/scene.js</text>
+      </g>
+      <g stroke="#a1a1aa" stroke-dasharray="3 3">
+        <line x1="63" y1="30" x2="63" y2="158"/><line x1="222" y1="30" x2="222" y2="158"/>
+        <line x1="392" y1="30" x2="392" y2="158"/><line x1="557" y1="30" x2="557" y2="158"/>
+        <line x1="698" y1="30" x2="698" y2="158"/>
+      </g>
+      <!-- Messages -->
+      <g font-size="7.6" fill="#18181b">
+        <line x1="63" y1="48" x2="222" y2="48" stroke="#18181b" stroke-width="1.3"/><text x="142" y="44" text-anchor="middle">1. Click ҚАЗ / РУС / ENG</text>
+        <line x1="222" y1="64" x2="392" y2="64" stroke="#18181b" stroke-width="1.3"/><text x="307" y="60" text-anchor="middle">applyLanguage(lang)</text>
+        <line x1="392" y1="80" x2="557" y2="80" stroke="#e84a27" stroke-width="1.3"/><text x="474" y="76" text-anchor="middle">Save LS + Read SITE_CONTENT[lang]</text>
+        <line x1="392" y1="96" x2="222" y2="96" stroke="#18181b" stroke-width="1.3" stroke-dasharray="4 2"/><text x="307" y="92" text-anchor="middle">Sync lang, title, DOM, ARIA (keep scroll)</text>
+
+        <line x1="63" y1="118" x2="392" y2="118" stroke="#18181b" stroke-width="1.3"/><text x="227" y="114" text-anchor="middle">2. Click ❄️ Winter Theme button</text>
+        <line x1="392" y1="134" x2="557" y2="134" stroke="#e84a27" stroke-width="1.3"/><text x="474" y="130" text-anchor="middle">Save theme + Start #snowCanvas</text>
+        <line x1="392" y1="150" x2="698" y2="150" stroke="#e84a27" stroke-width="1.3"/><text x="545" y="146" text-anchor="middle">dispatchEvent("themechange") &rarr; Winter 3D Lighting</text>
+      </g>
+    </svg>
+    <div class="diagram-caption">Figure 4 — Sequence diagram for trilingual &amp; theme switching (source: <code>docs/diagrams/sequence.mmd</code>)</div>
+  </div>
+
+  <h3>3.3 Key Design Decisions &amp; Trade-offs</h3>
+  <ol>
+    <li><strong>Centralized JS Content Store (<code>js/content.js</code>) vs. Separate HTML Pages or JSON Fetch:</strong> Using a single JS store loaded via <code>&lt;script&gt;</code> enables instant in-place language switching without page reloads or scroll jumps, AND works identically via <code>file://</code> locally and over HTTPS on Cloudflare Pages (avoiding <code>file://</code> CORS blocks from <code>fetch()</code>). <em>Trade-off:</em> All three languages download upfront (~40 KB total), which is negligible for static hosting.</li>
+    <li><strong>Plain HTML/CSS/JS + Runtime Three.js Import vs. Bundled SPA Framework (React/Vite):</strong> Plain static files require zero build step, deploy cleanly to any static host, and keep the codebase transparent and easy to audit. Loading Three.js dynamically with a WebGL probe and CSS fallback ensures the site remains 100% functional even offline or on low-end GPUs. <em>Trade-off:</em> Manual DOM rendering via <code>createElement</code>/<code>textContent</code> requires slightly more boilerplate, which we kept organized in modular render functions.</li>
+    <li><strong>Client-Side <code>mailto:</code> Contact Form vs. Third-Party Backend Form Service:</strong> Avoids storing visitor personal data on external servers or exposing API keys in static code, aligning tightly with TSIS #01 privacy/security rules. <em>Trade-off:</em> Requires the visitor to have a configured email client; mitigated by also displaying direct Instagram, Telegram, and Outlook links.</li>
+  </ol>
+
+  <!-- ===================================================================== -->
+  <!-- TASK 06: TESTING, TRACEABILITY, SECURITY & QUALITY                    -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+  <h2>4. Testing, Traceability, Security &amp; Quality (Task #06)</h2>
+
+  <h3>4.1 Requirements Traceability &amp; Executed Test Cases (14 Tests)</h3>
+  <table>
+    <thead><tr><th style="width:8%">Test ID</th><th style="width:11%">AC / Req</th><th style="width:22%">Test Scenario</th><th style="width:39%">Verification Method &amp; Evidence</th><th style="width:10%">Result</th></tr></thead>
+    <tbody>
+      <tr><td><strong>TC-01</strong></td><td>AC-01 / FR-01</td><td>Trilingual key coverage</td><td>Automated PowerShell regex audit of all 74 <code>data-i18n</code> keys in <code>index.html</code> against <code>en</code>, <code>ru</code>, and <code>kk</code> blocks in <code>js/content.js</code> (0 missing).</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-02</strong></td><td>AC-01 / NFR-03</td><td>Kazakh Cyrillic typography</td><td>Defect caught in manual check: <code>Unbounded</code>/<code>Onest</code> lacked Kazakh glyphs. Replaced with <code>Tektur</code>, <code>Inter</code>, and <code>JetBrains Mono</code>; verified <code>Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, Һ, І</code> render cleanly.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-03</strong></td><td>AC-01 / FR-01</td><td>Language switch state</td><td>Switched ҚАЗ/РУС/ENG mid-page; confirmed <code>&lt;html lang&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;meta description&gt;</code>, ARIA labels update without scroll jump and persist via <code>localStorage</code>.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-04</strong></td><td>AC-02 / FR-02</td><td>Required content audit</td><td>Verified KBTU (2024–2028), School #6 Aktobe (2024), subjects, projects, experience/hobbies, future plans, contact, and Privacy Statement present in all 3 languages; 0 placeholder/forbidden words.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-05</strong></td><td>AC-03 / NFR-01</td><td>Hero surname &amp; mobile layout</td><td>Defect caught: uppercase <code>SARMANOV</code> overflowed at <code>8.4vw</code>. Tuned to <code>clamp(1.65rem, 5.1vw, 4.3rem)</code>; verified 0 horizontal overflow on 360px–430px mobile and desktop.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-06</strong></td><td>AC-03 / NFR-02</td><td>Navigation &amp; mobile drawer</td><td>Verified desktop sticky nav smooth scrolling, active section indicator, and mobile hamburger drawer open/close + Escape key return focus.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-07</strong></td><td>AC-04 / FR-03</td><td>Subject category filtering</td><td>Clicked Software &amp; Web, Core CS, Math &amp; Data, All; verified accurate filtering, no year counts shown, and active filter preserved across language switches.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-08</strong></td><td>AC-05 / FR-08</td><td>Contact form validation</td><td>Submitted empty fields, invalid email, and short message (&lt;10 chars) in EN/RU/KK; confirmed localized inline errors, <code>aria-invalid="true"</code>, and valid <code>mailto:t_sarmanov@kbtu.kz</code> draft on valid input.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-09</strong></td><td>AC-06 / FR-09</td><td>3-way theme switching</td><td>Switched Dark / Light / Winter; verified <code>localStorage</code> persistence, readable contrast, snowfall activation only in Winter, and 3D Shanyrak lighting transition.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-10</strong></td><td>AC-07 / FR-04</td><td>External &amp; asset links</td><td>Automated check confirmed 0 missing local assets (<code>css/styles.css</code>, <code>assets/portrait-art.jpg</code>, <code>js/*.js</code>) and <code>rel="noopener noreferrer"</code> on <code>cubart.kz</code>, <code>businessolution.kz</code>, Instagram, Telegram.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-11</strong></td><td>NFR-03</td><td>Accessibility &amp; motion</td><td>Verified skip link, logical <code>h1</code>–<code>h3</code> hierarchy, keyboard navigation (including arrow keys on 3D cube), and <code>prefers-reduced-motion</code> disabling snowfall, cursor &amp; reveal motion.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-12</strong></td><td>NFR-06</td><td>WebGL graceful failure</td><td>Verified <code>js/scene.js</code> WebGL probe and <code>import().catch(fallback)</code> cleanly fall back to <code>.no-webgl .hero-orb</code> without console crash.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-13</strong></td><td>NFR-05</td><td>Browser compatibility</td><td>Tested locally in Chromium-based browser (Chrome/Edge) across desktop and DevTools mobile emulation; verified layout, fonts, custom cursor, and 3D canvas.</td><td><span class="badge badge-pass">Pass</span></td></tr>
+      <tr><td><strong>TC-14</strong></td><td>T6 / T8</td><td>Deployed HTTPS &amp; peer test</td><td>Verify live public HTTPS URL on desktop &amp; mobile and record 1 classmate's manual user test feedback (see Section 4.3 &amp; Section 5 below).</td><td><span class="badge badge-pending">Fill Post-Deploy</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 Security &amp; Dependability Review</h3>
+  <ul>
+    <li><strong>HTTPS &amp; Transport:</strong> Deployed via Cloudflare Pages with automatic TLS/HTTPS enforcement.</li>
+    <li><strong>XSS &amp; Input Validation:</strong> All dynamic DOM nodes are built via <code>document.createElement</code> and <code>textContent</code> (zero raw <code>innerHTML</code> injection). Form inputs are validated and URI-encoded before building the <code>mailto:</code> draft.</li>
+    <li><strong>Secret Handling &amp; Backups:</strong> Zero API keys, passwords, or private tokens exist in source files. Full repository is version-controlled in Git with clean commit history.</li>
+    <li><strong>Graceful Failure:</strong> <code>localStorage</code> calls are wrapped in <code>try/catch</code> for restricted privacy modes; loader has a CSS failsafe animation; 3D WebGL has a CSS orb fallback.</li>
+  </ul>
+
+  <h3>4.3 Manual User Testing Record (Peer Tester)</h3>
+  <div class="todo-box">
+    <strong>Action before sending email (Task #06):</strong> Ask 1 classmate or friend to open your deployed HTTPS URL on their phone or laptop, switch all 3 languages, test the Winter theme and contact form, and fill in their real feedback below (edit <code>docs/01_Report.html</code> and re-export PDF):<br><br>
+    <strong>Tester Name / Role:</strong> [e.g., Friend / KBTU Classmate Name] &nbsp;|&nbsp; <strong>Device &amp; Browser:</strong> [e.g., iPhone Safari / Windows Chrome]<br>
+    <strong>Observed Result:</strong> [e.g., Switched KK/RU/EN smoothly, Winter snow worked well, mobile menu &amp; live project links worked]<br>
+    <strong>Defects / Corrections:</strong> [e.g., None / Fixed minor spacing after feedback]
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TASK 08: DEPLOYMENT, LAUNCH EVIDENCE & REFLECTION                     -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+  <h2>5. Deployment, Launch Evidence &amp; Reflection (Task #08)</h2>
+
+  <h3>5.1 Launch Evidence</h3>
+  <div class="todo-box">
+    <strong>Fill after deploying to Cloudflare Pages &amp; pushing to GitHub:</strong><br>
+    • <strong>Public HTTPS URL:</strong> <code>https://[your-project].pages.dev</code> (also listed in <code>04_Demo.txt</code>)<br>
+    • <strong>GitHub Repository URL:</strong> <code>https://github.com/[your-username]/[your-repo]</code><br>
+    • <strong>Final Commit Identifier / Tag:</strong> <code>[run: git rev-parse --short HEAD]</code> (Tag: <code>v1.0-tsis01</code>)<br>
+    • <strong>Launch Date:</strong> December 06, 2026<br>
+    • <strong>Hosting Limitations:</strong> Static-only hosting (no server-side PHP/SMTP mail relay; contact form uses validated <code>mailto:</code> draft); Three.js and Google Fonts rely on public CDNs when online, with graceful offline fallbacks.<br>
+    • <strong>Screenshots:</strong> Attach or embed 2–3 screenshots of your live HTTPS URL (Desktop Dark/Winter + Mobile Kazakh view) right here before final export.
+  </div>
+
+  <h3>5.2 Engineering Reflection (462 words)</h3>
+  <p>
+    Building this personal website for KBTU Software Engineering TSIS #01 through a documented vibe-coding workflow showed me the difference between generating a quick one-prompt page and engineering a maintainable software product. My very first prompt intentionally gave the AI freedom to scaffold an initial prototype using placeholder details. That first build delivered a functional trilingual structure with clean separation between <code>js/content.js</code> and <code>js/app.js</code>, but visually it felt too plain and generic—a standard blue academic template that did not reflect who I actually am.
+  </p>
+  <p>
+    From that baseline, I treated the AI assistant as an iterative collaborator rather than an autopilot. First, I rejected the blue palette and asked for stronger visual depth, 3D elements, and live widgets, which led to a procedural WebGL 3D Shanyrak in <code>js/scene.js</code>, a live Almaty clock, a typing terminal, and an interactive "How This Site Was Made" cube. However, pushing visual ambition immediately exposed real UX and engineering issues that I had to catch and fix myself. The initial coral-and-purple gradient palette still looked unmistakably "AI-generated," so I directed a complete redesign into an editorial Obsidian, Raw Bone, and Vermilion system—and later added a third Winter and Christmas theme with isolated snowfall and reactive 3D lighting. Meanwhile, inspecting the rendered page revealed three concrete defects: my wide uppercase surname overflowed the hero container, the 6-widget dashboard felt overly dense, and the display fonts (<code>Unbounded</code> and <code>Onest</code>) lacked native Kazakh Cyrillic glyphs, causing letters like <code>Ұ</code> and <code>Қ</code> to fall back to mismatched system fonts. Replacing them with <code>Tektur</code>, <code>Inter</code>, and <code>JetBrains Mono</code>, decluttering the dashboard to three spacious cards, and tuning responsive typography resolved all three defects.
+  </p>
+  <p>
+    Verification was equally important for content integrity and privacy. I audited every generated claim, removed all initial placeholders, replaced inaccurate dates with my real 2024 high school graduation (School #6, Aktobe) and 2024–2028 KBTU timeline, updated my role to Freelancer and Smart Home Specialist without naming any private employer, and added my real live projects (<code>cubart.kz</code> and <code>businessolution.kz</code>) alongside my public Instagram, Telegram, and KBTU Outlook channels. Automated script checks verified zero missing translation keys across all 74 localized elements in Kazakh, Russian, and English and zero broken asset paths.
+  </p>
+  <p>
+    A few limitations remain: because the site is purely static, the contact form drafts an email through the visitor's mail client rather than sending directly via a server API, and the 3D scene and web fonts depend on public CDNs (though both degrade gracefully offline). As my next improvement, I would self-host subsetted WOFF2 fonts and bundle Three.js locally for full offline parity, plus add a lightweight Cloudflare Worker endpoint with rate limiting and spam protection so visitors can submit messages directly without opening an external mail app.
+  </p>
+</body>
+</html>

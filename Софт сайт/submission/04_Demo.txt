@@ -1,0 +1,51 @@
+========================================================================
+KBTU Software Engineering — TSIS #01 — Launch & Demo Information
+========================================================================
+
+Student Name:         Turar Sarmanov
+Course:               Software Engineering — Teacher-Supervised Individual Study #01
+Submission Date:      December 06, 2026
+Vibe-Coding Platform: Google Antigravity (AI Models: Gemini & Claude)
+
+------------------------------------------------------------------------
+1. PUBLIC HTTPS URL (FILL AFTER DEPLOYING)
+------------------------------------------------------------------------
+Live Website URL:     https://[REPLACE-WITH-YOUR-CLOUDFLARE-PAGES-OR-INFINITYFREE-URL]
+
+------------------------------------------------------------------------
+2. REPOSITORY & RELEASE IDENTIFIER (FILL AFTER GIT PUSH)
+------------------------------------------------------------------------
+Repository URL:       https://github.com/[REPLACE-WITH-YOUR-GITHUB-USERNAME]/[REPLACE-WITH-REPO-NAME]
+Final Commit Hash:    [REPLACE-WITH-OUTPUT-OF: git rev-parse --short HEAD]
+Release Tag:          v1.0-tsis01
+
+------------------------------------------------------------------------
+3. TEST CREDENTIALS
+------------------------------------------------------------------------
+Login Required:       No (public static academic portfolio; no restricted
+                      or private areas requiring authentication).
+                      No passwords or private credentials are submitted.
+
+------------------------------------------------------------------------
+4. KNOWN LIMITATIONS
+------------------------------------------------------------------------
+1. Static Contact Form:
+   Because the site runs on pure static hosting without a backend mail
+   server or exposed API secrets, submitting a valid contact form
+   generates a localized, pre-filled `mailto:t_sarmanov@kbtu.kz` draft
+   in the visitor's email client rather than dispatching SMTP directly.
+   Direct public links (Instagram, Telegram, KBTU Outlook) are provided
+   alongside the form.
+
+2. External CDN Assets (Graceful Degradation):
+   Three.js (r160 via jsDelivr) and Google Fonts (Tektur, Inter,
+   JetBrains Mono) load from public CDNs when online. If offline or if
+   WebGL is unavailable, the hero gracefully falls back to a CSS radial
+   glow orb and system sans-serif/monospace fonts with full Kazakh
+   Cyrillic support.
+
+3. Browser Local Storage:
+   Language (`kk`/`ru`/`en`) and theme (`dark`/`light`/`winter`)
+   preferences persist via `localStorage`. In strict private browsing
+   modes that block `localStorage`, the site safely falls back to
+   in-memory state via `try/catch` without errors.

@@ -1,0 +1,32 @@
+sequenceDiagram
+  actor Visitor
+  participant Header as Header Controls (index.html)
+  participant App as UI Controller (js/app.js)
+  participant Store as Content Store (js/content.js)
+  participant LS as localStorage
+  participant Scene as 3D Scene (js/scene.js)
+
+  Note over Visitor,Scene: Flow 1 — Trilingual Language Switch (ҚАЗ / РУС / ENG)
+  Visitor->>Header: Clicks "ҚАЗ" button (data-lang="kk")
+  Header->>App: applyLanguage("kk", updateUrl=true)
+  App->>LS: Save "kbtu_portfolio_lang" = "kk"
+  App->>Store: Read window.SITE_CONTENT.kk
+  Store-->>App: Kazakh copy, metadata, ARIA labels & validation strings
+  App->>Header: Sync <html lang="kk">, <title>, <meta description>, DOM nodes & ARIA
+  Note right of App: Preserves scroll position & active course filter
+
+  Note over Visitor,Scene: Flow 2 — Theme Switch to Winter & Christmas Mode
+  Visitor->>Header: Clicks Snowflake button (data-theme-value="winter")
+  Header->>App: applyTheme("winter")
+  App->>LS: Save "kbtu_portfolio_theme" = "winter"
+  App->>Header: Set <html data-theme="winter"> & start #snowCanvas loop
+  App->>Scene: Dispatch CustomEvent("themechange", { theme: "winter" })
+  Scene-->>Visitor: Re-lights 3D Shanyrak in Gold, Crimson & Ice-Blue Snow
+
+  Note over Visitor,Scene: Flow 3 — Client-Side Validated Contact Form
+  Visitor->>App: Submits contact form (name, email, message)
+  alt Invalid input
+    App-->>Visitor: Show localized inline errors & aria-invalid="true"
+  else Valid input
+    App-->>Visitor: Show localized confirmation + safe mailto:t_sarmanov@kbtu.kz draft link
+  end
