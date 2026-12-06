@@ -589,16 +589,37 @@
       cube.style.setProperty("--crx", rx + "deg");
       cube.style.setProperty("--cry", ry + "deg");
     }
-    (function tick() {
-      if (!dragging) {
-        vx *= 0.94;
-        vy = vy * 0.96 + (reduceMotion ? 0 : 0.25) * 0.04;
-        rx += vx; ry += vy;
-        rx += (-20 - rx) * 0.01;
-      }
-      apply();
-      requestAnimationFrame(tick);
-    })();
+
+    var cubeVisible = false, cubeRunning = false;
+    function startCubeLoop() {
+      if (cubeRunning || !cubeVisible || document.hidden) return;
+      cubeRunning = true;
+      (function tick() {
+        if (!cubeVisible || document.hidden) { cubeRunning = false; return; }
+        if (!dragging) {
+          vx *= 0.94;
+          vy = vy * 0.96 + (reduceMotion ? 0 : 0.25) * 0.04;
+          rx += vx; ry += vy;
+          rx += (-20 - rx) * 0.01;
+        }
+        apply();
+        requestAnimationFrame(tick);
+      })();
+    }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        cubeVisible = entries[0].isIntersecting;
+        if (cubeVisible) startCubeLoop();
+      }).observe(stage);
+    } else {
+      cubeVisible = true;
+      startCubeLoop();
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && cubeVisible) startCubeLoop();
+    });
+    apply();
   }
 
   /* ---------------------------------------------------------- scramble */
@@ -672,6 +693,7 @@
       targetRot = isInteractive ? 45 : 0;
       if (ring) ring.classList.toggle("is-hover", isInteractive);
       if (dot) dot.classList.toggle("is-hover", isInteractive);
+      wakeCursor();
     }, { passive: true });
 
     document.addEventListener("pointerdown", function () {
@@ -695,12 +717,23 @@
       n.style.setProperty("--ry", "0deg");
     }
 
-    (function follow() {
-      rx += (cx - rx) * 0.18; ry += (cy - ry) * 0.18;
-      rot += (targetRot - rot) * 0.14;
-      if (ring) ring.style.transform = "translate(" + rx + "px," + ry + "px) rotate(" + rot.toFixed(2) + "deg)";
-      requestAnimationFrame(follow);
-    })();
+    var cursorRunning = false;
+    function wakeCursor() {
+      if (cursorRunning || !ring) return;
+      cursorRunning = true;
+      (function follow() {
+        var dx = cx - rx, dy = cy - ry, dr = targetRot - rot;
+        rx += dx * 0.18; ry += dy * 0.18; rot += dr * 0.14;
+        ring.style.transform = "translate(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px) rotate(" + rot.toFixed(2) + "deg)";
+        if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15 && Math.abs(dr) < 0.15) {
+          rx = cx; ry = cy; rot = targetRot;
+          ring.style.transform = "translate(" + rx + "px," + ry + "px) rotate(" + rot + "deg)";
+          cursorRunning = false;
+          return;
+        }
+        requestAnimationFrame(follow);
+      })();
+    }
   }
 
   /* -------------------------------------------------------------- theme */
@@ -797,7 +830,7 @@
 
     if (snowRaf) return;
     (function drawSnow(now) {
-      if (state.theme !== "winter") { snowRaf = 0; return; }
+      if (state.theme !== "winter" || document.hidden) { snowRaf = 0; return; }
       var w = window.innerWidth, h = window.innerHeight, tSec = now * 0.001;
       ctx.clearRect(0, 0, w, h);
       for (var i = 0; i < snowFlakes.length; i++) {
@@ -818,6 +851,9 @@
       snowRaf = requestAnimationFrame(drawSnow);
     })(performance.now());
   }
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && state.theme === "winter") setSnowActive(true);
+  });
 
   /* --------------------------------------------------------- mobile menu */
   function initMenu() {

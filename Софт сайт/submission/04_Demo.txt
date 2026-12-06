@@ -8,15 +8,14 @@ Submission Date:      December 06, 2026
 Vibe-Coding Platform: Google Antigravity (AI Models: Gemini & Claude)
 
 ------------------------------------------------------------------------
-1. PUBLIC HTTPS URL (FILL AFTER DEPLOYING)
+1. PUBLIC HTTPS URL
 ------------------------------------------------------------------------
-Live Website URL:     https://[REPLACE-WITH-YOUR-CLOUDFLARE-PAGES-OR-INFINITYFREE-URL]
+Live Website URL:     https://[https://turarsarmanov.pages.dev/]
 
 ------------------------------------------------------------------------
 2. REPOSITORY & RELEASE IDENTIFIER (FILL AFTER GIT PUSH)
 ------------------------------------------------------------------------
-Repository URL:       https://github.com/[REPLACE-WITH-YOUR-GITHUB-USERNAME]/[REPLACE-WITH-REPO-NAME]
-Final Commit Hash:    [REPLACE-WITH-OUTPUT-OF: git rev-parse --short HEAD]
+Repository URL:       https://github.com/[turarsarmanov]/[software]
 Release Tag:          v1.0-tsis01
 
 ------------------------------------------------------------------------

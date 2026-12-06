@@ -11,10 +11,11 @@
   <meta property="og:title" content="Turar Sarmanov — Freelancer · Software &amp; Web Engineer">
   <meta property="og:description" content="Personal portfolio of Turar Sarmanov — 3rd-year KBTU student, freelancer, software &amp; web engineer, smart home specialist, and designer from Aktobe.">
 
-  <!-- Fonts with verified full Latin + Cyrillic + Kazakh (Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, Һ, І) coverage -->
+  <!-- Preconnect to CDNs & load fonts with full Latin + Cyrillic + Kazakh coverage -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Tektur:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Tektur:wght@600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -146,7 +147,7 @@
           <div class="widget widget--id tilt stagger-item" style="--i:0">
             <div class="id-card__shine" aria-hidden="true"></div>
             <div class="id-card__art">
-              <img src="assets/portrait-art.jpg" alt="Anime-style digital art portrait of Turar Sarmanov" width="320" height="320" id="portraitImg">
+              <img src="assets/portrait-art.jpg" alt="Anime-style digital art portrait of Turar Sarmanov" width="280" height="280" loading="lazy" decoding="async" id="portraitImg">
             </div>
             <div class="id-card__headtext">
               <span class="widget__label" data-i18n="widgets.idTitle">KBTU · Profile</span>
@@ -382,8 +383,8 @@
     </div>
   </footer>
 
-  <script src="js/content.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/scene.js"></script>
+  <script src="js/content.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/scene.js" defer></script>
 </body>
 </html>

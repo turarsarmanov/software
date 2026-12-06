@@ -215,14 +215,17 @@
     }
 
     function loop() {
-      if (running) return;
+      if (running || document.hidden) return;
       running = true;
       (function tick() {
-        if (!visible || reduceMotion) { running = false; return; }
+        if (!visible || reduceMotion || document.hidden) { running = false; return; }
         frame();
         requestAnimationFrame(tick);
       })();
     }
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && visible && !reduceMotion) loop();
+    });
 
     /* ---------- Theme-reactive palette (Winter vs Default) ---------- */
     function applySceneTheme(theme) {
